@@ -1,0 +1,11 @@
+Guarda aquí las capturas de pantalla con EXACTAMENTE estos nombres:
+
+01_pruebas_unitarias.png        -> Run de Android Studio con las 6 pruebas en verde
+02_compatibilidad_telefono.png  -> App en teléfono compacto (~5")
+03_compatibilidad_tablet.png    -> App en tablet / pantalla grande
+04_permiso_concedido.png        -> Cámara o GPS funcionando (permiso concedido)
+05_permiso_rechazado.png        -> Diálogo "Permiso no concedido" con "Ir a ajustes"
+06_release_instalado.png        -> APK Release firmado abierto en el teléfono físico
+
+Después abre ../Reporte.html en el navegador: las imágenes aparecerán
+automáticamente en su sección. Luego Ctrl+P -> Guardar como PDF (A4).

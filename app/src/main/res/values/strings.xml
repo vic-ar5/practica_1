@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Registro de Incidencias</string>
+
+    <string name="header_title">Registro de Incidencias</string>
+    <string name="header_subtitle">Práctica 1 · Unidad 3 · Pruebas y liberación móvil</string>
+
+    <string name="section_datos">1. Datos y cálculo del reporte</string>
+    <string name="hint_nombre">Nombre del equipo o incidencia</string>
+    <string name="hint_cantidad">Cantidad (entero mayor a 0)</string>
+    <string name="hint_precio">Precio unitario (ej. 19.99)</string>
+    <string name="btn_calcular">Calcular total</string>
+    <string name="resultado_inicial">Captura los datos y presiona «Calcular total».</string>
+    <string name="resultado_formato">Subtotal: $%1$.2f\nIVA (16%%): $%2$.2f\nTotal: $%3$.2f</string>
+    <string name="error_nombre">Escribe un nombre de al menos 3 caracteres</string>
+    <string name="error_cantidad">La cantidad debe ser un entero mayor a 0</string>
+    <string name="error_precio">El precio debe ser un número mayor o igual a 0</string>
+
+    <string name="section_evidencias">2. Evidencias fotográficas</string>
+    <string name="btn_camara">Tomar foto con cámara</string>
+    <string name="btn_galeria">Elegir de galería (Photo Picker)</string>
+    <string name="imagen_desc">Vista previa de la evidencia fotográfica</string>
+    <string name="sin_imagen">Aún no hay evidencia fotográfica</string>
+    <string name="camara_lista">Cámara lista. El permiso se pedirá solo al presionar el botón.</string>
+    <string name="camara_denegada">Permiso de cámara denegado. La función de cámara está deshabilitada.</string>
+    <string name="camara_foto_ok">Foto capturada correctamente.</string>
+    <string name="camara_cancelada">No se tomó la foto.</string>
+    <string name="error_camara">No fue posible abrir la cámara: %1$s</string>
+    <string name="galeria_ok">Imagen seleccionada desde el Photo Picker.</string>
+    <string name="galeria_cancelada">No se seleccionó ninguna imagen.</string>
+
+    <string name="section_ubicacion">3. Ubicación GPS</string>
+    <string name="btn_ubicacion">Obtener ubicación actual</string>
+    <string name="ubicacion_lista">GPS listo. El permiso se pedirá solo al presionar el botón.</string>
+    <string name="ubicacion_denegada">Permiso de ubicación denegado. La función GPS está deshabilitada.</string>
+    <string name="ubicacion_buscando">Obteniendo ubicación…</string>
+    <string name="ubicacion_ok">Latitud: %1$.6f\nLongitud: %2$.6f</string>
+    <string name="ubicacion_no_disponible">No se pudo obtener la ubicación. Verifica que el GPS esté activo.</string>
+    <string name="ubicacion_error">Error al obtener ubicación: %1$s</string>
+
+    <string name="section_permisos">4. Control de permisos</string>
+    <string name="permisos_info">Esta app no solicita permisos al abrirse. Cámara y ubicación se piden solo al usar cada función. La galería usa el Photo Picker y no requiere permiso de almacenamiento.</string>
+    <string name="btn_ajustes">Abrir ajustes de la app</string>
+
+    <string name="permiso_denegado_titulo">Permiso no concedido</string>
+    <string name="permiso_denegado_msg">No se concedió el permiso de %1$s. La función quedó deshabilitada, pero puedes habilitarla desde los ajustes del sistema.</string>
+    <string name="nombre_funcion_camara">cámara</string>
+    <string name="nombre_funcion_ubicacion">ubicación</string>
+    <string name="ir_ajustes">Ir a ajustes</string>
+    <string name="ahora_no">Ahora no</string>
+</resources>

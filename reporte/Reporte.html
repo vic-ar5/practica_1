@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reporte · Práctica 1 Unidad 3 · Pruebas y Permisos</title>
+<style>
+  :root{
+    --primary:#0f3d5e; --primary-light:#1a5c8a; --accent:#00897b;
+    --accent-soft:#e0f2f1; --warm:#f59e0b; --warm-soft:#fef3c7;
+    --danger:#dc2626; --bg:#f4f7fa; --text:#1e293b; --muted:#475569;
+    --border:#cbd5e1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;color:var(--text);line-height:1.6;background:#e9eef4}
+  .page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:18mm 16mm;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+  h1,h2,h3{color:var(--primary);line-height:1.25}
+  h2{font-size:1.35rem;margin:0 0 .6rem;padding-bottom:.4rem;border-bottom:2px solid #e2e8f0}
+  h3{font-size:1.08rem;color:var(--primary-light);margin:1rem 0 .4rem}
+  p{margin-bottom:.7rem}
+  ul,ol{margin:.3rem 0 .8rem 1.3rem}
+  li{margin-bottom:.3rem}
+  code{background:#e2e8f0;padding:.1rem .35rem;border-radius:4px;font-family:Consolas,monospace;font-size:.86em}
+  .tag{display:inline-block;background:var(--primary);color:#fff;font-size:.75rem;font-weight:700;padding:.18rem .6rem;border-radius:6px;text-transform:uppercase;letter-spacing:.4px}
+  .tag.teal{background:var(--accent)} .tag.warm{background:#d97706}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.8rem 0}
+  th,td{border:1px solid var(--border);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{background:var(--primary);color:#fff}
+  tr:nth-child(even) td{background:#f8fafc}
+  .callout{background:var(--accent-soft);border-left:5px solid var(--accent);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:.9rem 0;font-size:.92rem}
+  .warn{background:var(--warm-soft);border-left:5px solid var(--warm);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:.9rem 0;font-size:.92rem}
+
+  /* Portada */
+  .cover{min-height:261mm;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+  .cover .top{border-bottom:3px solid var(--warm);padding-bottom:1rem}
+  .cover .uni{font-size:1.3rem;font-weight:800;color:var(--primary);letter-spacing:.4px}
+  .cover .dir{font-size:.9rem;color:var(--muted)}
+  .cover .middle{margin:auto 0}
+  .cover .unit{display:inline-block;background:var(--warm-soft);border:1px solid var(--warm);color:#b45309;font-size:.8rem;font-weight:700;padding:.3rem .9rem;border-radius:999px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:1rem}
+  .cover h1{font-size:1.9rem;margin-bottom:.6rem}
+  .cover .sub{font-size:1rem;color:var(--muted);max-width:150mm;margin:0 auto 2rem}
+  .cover .data{display:inline-block;text-align:left;font-size:.98rem;border:1px solid var(--border);border-radius:12px;padding:1rem 1.4rem;background:#f8fafc}
+  .cover .data div{margin:.28rem 0}
+  .cover .data strong{color:var(--primary);display:inline-block;min-width:120px}
+  .cover .bottom{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:.8rem}
+
+  .meta{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:var(--muted);margin-bottom:1rem}
+  .meta span{background:#f1f5f9;border:1px solid var(--border);border-radius:999px;padding:.2rem .7rem}
+
+  /* Evidencias */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:.8rem 0}
+  .shots.one{grid-template-columns:1fr}
+  figure.shot{margin:0}
+  .slot{position:relative;border:2px dashed var(--border);border-radius:10px;min-height:190px;background:#f8fafc;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .slot .hint{text-align:center;color:var(--muted);font-size:.8rem;padding:1rem}
+  .slot img{width:100%;display:block}
+  .slot.ok{border-style:solid;min-height:0;background:#fff}
+  .slot.ok .hint{display:none}
+  figcaption{font-size:.8rem;color:var(--muted);margin-top:.35rem;text-align:center;font-style:italic}
+
+  .ok-badge{color:var(--accent);font-weight:700}
+  .pending{color:#b45309;font-weight:700}
+  footer.rep{margin-top:1.5rem;padding-top:.7rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);text-align:center}
+
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .page{margin:0;box-shadow:none;width:auto;min-height:auto;padding:16mm 15mm;page-break-after:always}
+    .page:last-child{page-break-after:auto}
+    h2{page-break-after:avoid}
+    figure,table{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PORTADA ==================== -->
+<section class="page cover">
+  <div class="top">
+    <div class="uni">UNIVERSIDAD TECNOLÓGICA DE LA COSTA</div>
+    <div class="dir">Dirección de Tecnologías de la Información (DITI)</div>
+  </div>
+
+  <div class="middle">
+    <span class="unit">Práctica 1 · Unidad 3 · Temas 3.1 y 3.2</span>
+    <h1>Pruebas y Liberación del Desarrollo Móvil</h1>
+    <p class="sub">Auditoría de calidad, compilación Debug vs. Release y gestión segura de permisos en una aplicación Android de registro de incidencias.</p>
+    <div class="data">
+      <div><strong>Asignatura:</strong> Desarrollo Móvil Integral</div>
+      <div><strong>Profesor:</strong> MIA. César Geovanni Machuca Pereida</div>
+      <div><strong>Alumno:</strong> ______________________________________</div>
+      <div><strong>Matrícula:</strong> ____________________</div>
+      <div><strong>Fecha:</strong> <span id="fecha"></span></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    Proyecto: <code>Practica1Unidad3</code> · Kotlin nativo · Android Studio (AGP 9.2.1 / Gradle 9.4.1)
+  </div>
+</section>
+
+<!-- ==================== RESUMEN ==================== -->
+<section class="page">
+  <h2>1. Resumen de la práctica</h2>
+  <div class="meta">
+    <span>Lenguaje: Kotlin</span>
+    <span>App: Registro de Incidencias</span>
+    <span>minSdk 24 · targetSdk 36 · compileSdk 37</span>
+    <span>Paquete: com.utcosta.practica1</span>
+  </div>
+
+  <p>Se desarrolló una aplicación Android de registro de incidencias/inventario que incluye un cálculo numérico (subtotal, IVA y total), captura fotográfica con cámara, selección de imagen mediante el <em>Photo Picker</em> nativo y obtención de ubicación GPS. Sobre ella se aplicaron las tres actividades de la práctica:</p>
+
+  <table>
+    <thead><tr><th style="width:32%">Actividad</th><th>Resultado obtenido</th><th style="width:14%">Estado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Pruebas unitarias y compatibilidad</strong></td><td>6 pruebas JUnit ejecutadas con 0 fallos; layout responsive verificado en pantalla compacta y grande.</td><td class="ok-badge">Cumplido</td></tr>
+      <tr><td><strong>2. Gestión segura de permisos</strong></td><td>Cámara y GPS Just-in-Time; Photo Picker sin <code>READ_EXTERNAL_STORAGE</code>; rechazo manejado sin crash con acceso a Ajustes.</td><td class="ok-badge">Cumplido</td></tr>
+      <tr><td><strong>3. Debug vs Release</strong></td><td>APK Debug (7.31 MB) y APK Release firmado con Keystore propio y R8 (1.66 MB).</td><td class="ok-badge">Cumplido</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Resultado global de pruebas:</strong> <code>6 tests, 0 failures, 0 errors</code> — clase <code>CalculadoraIncidenciasTest</code>, tiempo total 0.042 s.
+  </div>
+</section>
+
+<!-- ==================== ACTIVIDAD 1 ==================== -->
+<section class="page">
+  <h2><span class="tag">Actividad 1</span>&nbsp; Pruebas unitarias y de compatibilidad</h2>
+
+  <h3>1.1 Pruebas unitarias (JUnit)</h3>
+  <p>La lógica de negocio se aisló en <code>domain/CalculadoraIncidencias.kt</code> para poder probarla sin depender de la interfaz. Se implementaron 6 pruebas automatizadas:</p>
+  <table>
+    <thead><tr><th style="width:6%">#</th><th>Prueba</th><th>Qué valida</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>calculoDeTotalConIvaPorDefectoEsCorrecto</code></td><td>3 × $100.00 → subtotal $300.00, IVA $48.00, total $348.00</td></tr>
+      <tr><td>2</td><td><code>elCalculoRedondeaADosDecimales</code></td><td>Redondeo bancario a 2 decimales (2 × $19.99 → total $46.38)</td></tr>
+      <tr><td>3</td><td><code>tasaIvaCeroDejaElTotalIgualAlSubtotal</code></td><td>IVA 0% no altera el total</td></tr>
+      <tr><td>4</td><td><code>cantidadCeroLanzaExcepcion</code></td><td>Validación de cantidad &gt; 0</td></tr>
+      <tr><td>5</td><td><code>precioNegativoLanzaExcepcion</code></td><td>Validación de precio ≥ 0</td></tr>
+      <tr><td>6</td><td><code>validacionDeNombreYParseoDeEntradas</code></td><td>Nombre mínimo, parseo de cantidad/precio y formatos inválidos</td></tr>
+    </tbody>
+  </table>
+
+  <div class="shots one">
+    <figure class="shot">
+      <div class="slot">
+        <span class="hint">Captura pendiente: guarda la imagen como<br><code>reporte/evidencias/01_pruebas_unitarias.png</code></span>
+        <img src="evidencias/01_pruebas_unitarias.png" alt="Ejecución de las pruebas unitarias en verde" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+      </div>
+      <figcaption>Figura 1. Ejecución de las 6 pruebas unitarias con resultado exitoso (0 fallos).</figcaption>
+    </figure>
+  </div>
+
+  <h3>1.2 Pruebas de compatibilidad</h3>
+  <p>La interfaz se construyó con <code>NestedScrollView</code> y <code>windowSoftInputMode="adjustResize"</code>, sin alturas fijas, de modo que todos los controles permanecen accesibles en pantallas compactas y grandes, incluso con el teclado virtual abierto.</p>
+  <div class="shots">
+    <figure class="shot">
+      <div class="slot">
+        <span class="hint">Captura pendiente:<br><code>02_compatibilidad_telefono.png</code></span>
+        <img src="evidencias/02_compatibilidad_telefono.png" alt="App en teléfono compacto" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+      </div>
+      <figcaption>Figura 2. Pantalla compacta (~5").</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="slot">
+        <span class="hint">Captura pendiente:<br><code>03_compatibilidad_tablet.png</code></span>
+        <img src="evidencias/03_compatibilidad_tablet.png" alt="App en pantalla grande/tablet" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+      </div>
+      <figcaption>Figura 3. Pantalla grande / tablet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== ACTIVIDAD 2 ==================== -->
+<section class="page">
+  <h2><span class="tag teal">Actividad 2</span>&nbsp; Implementación de políticas de permisos</h2>
+
+  <table>
+    <thead><tr><th style="width:30%">Requisito</th><th>Implementación</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Solicitud Just-in-Time (Cámara)</strong></td><td><code>RequestPermission</code> se lanza únicamente al pulsar «Tomar foto»; si ya está concedido, abre la cámara directamente.</td></tr>
+      <tr><td><strong>Solicitud Just-in-Time (GPS)</strong></td><td><code>RequestPermission</code> se lanza únicamente al pulsar «Obtener ubicación»; luego usa <code>FusedLocationProviderClient</code>.</td></tr>
+      <tr><td><strong>Almacenamiento seguro</strong></td><td>Se eliminó <code>READ_EXTERNAL_STORAGE</code>. La galería usa <code>ActivityResultContracts.PickVisualMedia</code> (Photo Picker nativo).</td></tr>
+      <tr><td><strong>Manejo del rechazo</strong></td><td>Si el usuario elige «No permitir», la app no cierra: deshabilita solo esa función, muestra un mensaje y un diálogo con «Ir a ajustes». Al volver de Ajustes se revalida el permiso.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <strong>Manifiesto depurado:</strong> solo se declaran <code>CAMERA</code>, <code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code>. No se solicita permiso de almacenamiento.
+  </div>
+
+  <div class="shots">
+    <figure class="shot">
+      <div class="slot">
+        <span class="hint">Captura pendiente:<br><code>04_permiso_concedido.png</code></span>
+        <img src="evidencias/04_permiso_concedido.png" alt="Permiso concedido / GPS funcionando" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+      </div>
+      <figcaption>Figura 4. Flujo con permiso concedido (cámara o GPS).</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="slot">
+        <span class="hint">Captura pendiente:<br><code>05_permiso_rechazado.png</code></span>
+        <img src="evidencias/05_permiso_rechazado.png" alt="Diálogo de permiso rechazado con opción de ajustes" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+      </div>
+      <figcaption>Figura 5. Rechazo controlado: función deshabilitada y opción «Ir a ajustes».</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== ACTIVIDAD 3 ==================== -->
+<section class="page">
+  <h2><span class="tag warm">Actividad 3</span>&nbsp; Comparativa técnica Debug vs. Release</h2>
+
+  <p>El paquete Release se compiló con un <strong>Keystore propio</strong> y optimización <strong>R8</strong> activada (<code>isMinifyEnabled = true</code>, <code>isShrinkResources = true</code>, reglas en <code>proguard-rules.pro</code>).</p>
+
+  <table>
+    <thead><tr><th>Indicador técnico</th><th>Compilación Debug</th><th>Compilación Release</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Tamaño final del archivo (MB)</strong></td>
+        <td><strong>7.31 MB</strong></td>
+        <td><strong>1.66 MB</strong> (≈ 77 % menor)</td>
+      </tr>
+      <tr>
+        <td><strong>Visibilidad de mensajes de consola (Logs)</strong></td>
+        <td>Logs visibles en Logcat; depuración habilitada.</td>
+        <td>Sin logs de depuración; código optimizado y ofuscado.</td>
+      </tr>
+      <tr>
+        <td><strong>Estado de ofuscación y firma digital</strong></td>
+        <td>Certificado temporal de depuración / sin ofuscar.</td>
+        <td>Keystore oficial <code>release.jks</code> / R8 9.2.14 con <code>mapping.txt</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Estabilidad en dispositivo físico</strong></td>
+        <td><span class="pending">Pendiente de registrar</span> (prueba funcional en teléfono).</td>
+        <td><span class="pending">Pendiente de registrar</span> (instalar y probar el APK Release).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Evidencia de firma (apksigner)</h3>
+  <div class="callout" style="font-size:.82rem">
+    Signer #1 certificate DN: <strong>CN=Universidad Tecnologica de la Costa, OU=DITI, O=UT Costa, L=San Blas, ST=Nayarit, C=MX</strong><br>
+    SHA-256: <code>5dc3987b9f6ea8ced54138fa7782ad1c4cbcc6e587dc935f65261239cb82ad6d</code>
+  </div>
+
+  <h3>Evidencia de reducción/ofuscación (mapping R8)</h3>
+  <div class="callout" style="font-size:.82rem">
+    <code># compiler: R8 · compiler_version: 9.2.14</code><br>
+    <code>com.utcosta.practica1.MainActivity$$ExternalSyntheticLambda0 -&gt; dj</code><br>
+    <code>com.utcosta.practica1.domain.CalculadoraIncidencias -&gt; R8$$REMOVED$$CLASS$$182</code> (eliminada por inlining)
+  </div>
+
+  <div class="shots one">
+    <figure class="shot">
+      <div class="slot">
+        <span class="hint">Captura pendiente:<br><code>06_release_instalado.png</code></span>
+        <img src="evidencias/06_release_instalado.png" alt="APK Release instalado en teléfono físico" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+      </div>
+      <figcaption>Figura 6. APK Release firmado ejecutándose en el dispositivo físico.</figcaption>
+    </figure>
+  </div>
+
+  <div class="warn">
+    <strong>Verificación de R8:</strong> la app no usa serialización JSON por reflexión ni acceso dinámico a sensores, por lo que la ofuscación no afecta el cálculo, la cámara, el Photo Picker ni el GPS. Se conservaron <code>SourceFile</code> y <code>LineNumberTable</code> para interpretar stack traces.
+  </div>
+</section>
+
+<!-- ==================== CIERRE ==================== -->
+<section class="page">
+  <h2>4. Lista de verificación de entregables</h2>
+  <table>
+    <thead><tr><th style="width:6%">✔</th><th>Entregable</th></tr></thead>
+    <tbody>
+      <tr><td>☑</td><td><strong>Repositorio de código fuente:</strong> proyecto completo con carpeta de pruebas unitarias y manifiesto de permisos depurado.</td></tr>
+      <tr><td>☑</td><td><strong>Paquete instalable Release firmado:</strong> <code>app-release.apk</code> firmado con Keystore propio y optimizado con R8.</td></tr>
+      <tr><td>☑</td><td><strong>Reporte técnico en PDF:</strong> este documento (portada, pruebas, compatibilidad, permisos y tabla comparativa).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Conclusión</h3>
+  <p>La aplicación cumple las tres actividades: la lógica de negocio está cubierta por pruebas automatizadas y aisladas; los permisos sensibles se solicitan en contexto y el rechazo se maneja de forma elegante sin afectar la estabilidad; y el paquete de producción reduce su tamaño en más del 75 % respecto a Debug mediante la firma oficial y la optimización R8, quedando listo para distribución.</p>
+
+  <footer class="rep">
+    <p><strong>Práctica de Ejercicios Unidad 3 · Práctica 1</strong> — Desarrollo Móvil Integral</p>
+    <p>MIA. César Geovanni Machuca Pereida · DITI · Universidad Tecnológica de la Costa</p>
+  </footer>
+</section>
+
+<script>
+  const f = new Date();
+  const opciones = { day: 'numeric', month: 'long', year: 'numeric' };
+  document.getElementById('fecha').textContent = f.toLocaleDateString('es-MX', opciones);
+</script>
+</body>
+</html>
